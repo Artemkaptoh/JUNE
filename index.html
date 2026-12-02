@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="JUNE — личная система развития, тренировок и аналитики.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JUNE v1.0 — Personal RPG</title>
+<style>
+:root{
+ --bg:#0b1019;--panel:#141c29;--panel2:#1b2636;--panel3:#202d40;--line:#2c3b50;
+ --text:#edf3fa;--muted:#91a2b8;--blue:#77bff0;--blue2:#3b86bd;--violet:#9874e8;
+ --gold:#e5c16e;--green:#73d3a2;--red:#e38d8d;--shadow:0 12px 32px #0005;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#20334b 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 13px;transition:.15s}button:hover{border-color:#6484a5;transform:translateY(-1px)}button.primary{background:linear-gradient(120deg,#315f86,#3e79a7);border-color:#5a91bc}button.violet{background:linear-gradient(120deg,#6549a9,#8561d3);border-color:#9c80e6}button.ghost{background:transparent}button.small{padding:7px 10px;font-size:12px}
+input,select,textarea{width:100%;background:#0d1521;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px}textarea{min-height:76px;resize:vertical}label{display:grid;gap:5px;color:var(--muted);font-size:12px}
+.app{max-width:1450px;margin:auto;padding:17px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}.brand{font-weight:900;letter-spacing:3px;font-size:26px}.brand span{color:var(--blue)}.sub{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.status{border:1px solid #315d4a;border-radius:20px;padding:5px 10px;color:var(--green);font-size:11px}
+.profile{display:grid;grid-template-columns:1fr auto;gap:14px;padding:15px 18px;background:linear-gradient(110deg,#1c2a3c,#172131);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);margin-bottom:13px}.profile-main{display:flex;align-items:center;gap:14px}.avatar{width:55px;height:55px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#355475,#192638);border:1px solid #6686a4;font-size:24px}.level{font-size:23px;font-weight:800}.muted{color:var(--muted)}.tiny{font-size:11px}.xpbox{width:min(360px,35vw)}.bar{height:8px;background:#0b1420;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),#92d0f7);border-radius:20px}
+.nav{display:flex;gap:7px;overflow:auto;padding:0 0 12px;margin-bottom:5px}.nav button{white-space:nowrap;background:#131d2b}.nav button.active{background:#2b4662;border-color:#6a9bc2;color:white}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.card{background:linear-gradient(155deg,#172231,#121a27);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);min-width:0}.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+h1,h2,h3,p{margin-top:0}h2{font-size:18px;margin-bottom:10px}h3{font-size:14px;margin-bottom:7px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.task{display:flex;align-items:center;gap:10px;padding:10px 11px;background:var(--panel2);border:1px solid #29394d;border-radius:11px}.task input{width:18px;height:18px;accent-color:var(--green)}.task.done .task-name{text-decoration:line-through;color:#91a2b8}.task-name{font-weight:650}.task-desc{font-size:11px;color:var(--muted)}.xp{margin-left:auto;color:var(--blue);font-size:11px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.kpi{background:var(--panel2);border:1px solid #29394d;border-radius:11px;padding:11px}.kpi b{font-size:22px;display:block}.kpi span{font-size:11px;color:var(--muted)}
+.exercise{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:13px;padding:11px;background:var(--panel2);border:1px solid #2b3b50;border-radius:13px}.exercise img{width:100%;height:130px;object-fit:cover;border-radius:9px;background:#0a1018}.exercise h3{font-size:15px}.exercise .desc{font-size:12px;color:#b1c0d2}.exercise .meta{font-size:11px;color:var(--blue)}.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.set{display:flex;align-items:center;gap:6px;background:#111b29;border:1px solid #31445b;border-radius:8px;padding:5px 8px;font-size:11px}.set input{width:16px;height:16px;padding:0}
+.statcard{background:var(--panel2);border-radius:11px;padding:12px}.statcard b{display:block;font-size:22px}.statcard span{font-size:11px;color:var(--muted)}
+.chart{width:100%;height:190px;background:#0d1521;border-radius:10px;display:block}.notice{background:#1b2a3b;border-left:3px solid var(--blue);padding:11px 12px;border-radius:9px;color:#c5d5e6;font-size:12px}.notice.warn{border-color:var(--gold)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calhead,.calday{padding:8px 4px;text-align:center;border-radius:8px;font-size:12px}.calhead{color:var(--muted)}.calday{background:#172333;border:1px solid #2b3b50;min-height:54px}.calday.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.calday.selected{background:#2b4662}.calday .dot{display:block;color:var(--green);font-size:10px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#263a50;color:#b9d8f1;font-size:10px}.badge.gold{background:#493c22;color:#f0d48e}.achievement{display:flex;gap:12px;align-items:center;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}.achievement .ico{font-size:22px}.achievement .state{margin-left:auto;font-size:10px}.locked{opacity:.55}
+.footer{text-align:center;color:#718197;font-size:10px;padding:20px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:15px;z-index:9}.modal.open{display:flex}.modalbox{max-width:560px;width:100%;background:#172231;border:1px solid #42546b;border-radius:16px;padding:18px;max-height:90vh;overflow:auto}
+@media(max-width:900px){.s8,.s7,.s6,.s5,.s4,.s3{grid-column:span 12}.xpbox{width:42vw}}
+@media(max-width:600px){.app{padding:11px}.profile{grid-template-columns:1fr}.xpbox{width:100%}.avatar{width:46px;height:46px}.level{font-size:19px}.exercise{grid-template-columns:1fr}.exercise img{height:185px}.kpis{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top .status{display:none}.calday{min-height:45px;padding:5px 2px;font-size:11px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+ <div><div class="brand">JUNE <span>v1.0</span></div><div class="sub">Personal development RPG · offline-first</div></div>
+ <div class="row"><span class="status" id="saveState">● Данные сохранены</span><button class="small ghost" id="installBtn" hidden>Установить</button></div>
+</header>
+<section class="profile">
+ <div class="profile-main"><div class="avatar">⚔</div><div><div class="sub">PLAYER PROFILE</div><div class="level">АРТЁМ · Уровень <span id="level">1</span></div><div class="muted tiny" id="rank">Новичок</div></div></div>
+ <div class="xpbox"><div class="row tiny"><span class="muted">ОПЫТ</span><b id="xpText">0 / 500 XP</b></div><div class="bar" style="margin-top:6px"><i id="xpBar"></i></div><div class="row tiny muted" style="margin-top:5px"><span id="xpTotal">0 XP всего</span><span id="xpNext">500 XP до уровня</span></div></div>
+</section>
+<nav class="nav" id="nav">
+ <button class="active" data-page="today">⌂ Сегодня</button><button data-page="training">⚒ Тренировки</button><button data-page="calendar">▦ План и календарь</button><button data-page="stats">▥ Статистика</button><button data-page="awards">♜ Достижения</button><button data-page="journal">▤ Журнал</button><button data-page="transfer">⇄ Экспорт / импорт</button><button data-page="settings">⚙ Настройки</button>
+</nav>
+
+<section class="page active" id="today">
+ <div class="grid">
+  <div class="card s5">
+   <div class="row"><div><div class="sub" id="todayLabel"></div><h2>Задачи на сегодня</h2></div><span class="badge" id="todayCount">0 / 5</span></div>
+   <div class="bar" style="margin-bottom:10px"><i id="missionBar"></i></div>
+   <div class="stack" id="missionList"></div>
+   <div class="row" style="margin-top:11px"><span class="muted tiny">Опыт за сегодня</span><b class="success" id="todayXP">+0 XP</b></div>
+  </div>
+  <div class="card s4">
+   <div class="row"><h2>Тренировка дня</h2><span class="badge" id="todayWorkoutBadge">По расписанию</span></div>
+   <div id="todayWorkout"></div>
+   <button class="primary" style="width:100%;margin-top:10px" data-goto="training">Открыть тренировку →</button>
+  </div>
+  <div class="card s3">
+   <h2>Ближайшие цели</h2><div class="stack" id="goalPreview"></div>
+   <div class="notice" style="margin-top:12px">Пропущенный день не отнимает XP. Возвращайся к плану без наказаний и двойной нагрузки.</div>
+  </div>
+  <div class="card s4">
+   <h2>Расписание дня</h2><div class="stack" id="todaySchedule"></div>
+  </div>
+  <div class="card s4">
+   <h2>Ключевые показатели · 7 дней</h2><div class="kpis" id="miniStats"></div>
+  </div>
+  <div class="card s4">
+   <h2>Последние достижения</h2><div class="stack" id="recentAwards"></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="training">
+ <div class="row" style="margin-bottom:10px"><div><div class="sub">TRAINING CENTER</div><h2>Тренировочная программа</h2></div><select id="workoutSelect" style="max-width:190px"><option value="A">Программа A · база</option><option value="B">Программа B · база</option></select></div>
+ <div class="notice warn" style="margin-bottom:12px">Стартовая программа для постепенного возвращения к активности. Из-за давно заметной выраженной сутулости и выдвижения головы обсуди упражнения с родителями и врачом/специалистом ЛФК. Не выполняй движения через боль, онемение или головокружение.</div>
+ <div class="row" style="margin-bottom:10px"><span class="muted tiny" id="programMeta">Версия программы 1 · 20–30 минут</span><span class="badge" id="programTag">БАЗОВЫЙ УРОВЕНЬ</span></div>
+ <div class="stack" id="exerciseList"></div>
+ <div class="card" style="margin-top:12px">
+  <h3>Итог тренировки</h3><div class="formgrid">
+   <label>Общая сложность (RPE 1–10)<select id="sessionRpe"><option value="">Не указано</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+   <label>Самочувствие<select id="sessionFeel"><option>Хорошо</option><option>Нормально</option><option>Устал</option><option>Плохо</option></select></label>
+   <label>Боль / необычные симптомы<select id="sessionPain"><option>Нет</option><option>Дискомфорт</option><option>Боль</option><option>Онемение или покалывание</option></select></label>
+   <label>Длительность, минут<input id="sessionDuration" type="number" min="0" max="180" placeholder="Например, 25"></label>
+  </div>
+  <label style="margin-top:10px">Комментарий<textarea id="sessionNote" placeholder="Что получилось? Как ощущалась техника?"></textarea></label>
+  <div class="actions"><button class="primary" id="saveWorkout">Сохранить тренировку</button><button class="ghost" id="clearSets">Сбросить отметки подходов</button></div>
+  <div class="muted tiny" id="trainingStatus" style="margin-top:8px"></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Как обновляется программа</h3><p class="muted tiny">Записывай подходы, повторения и RPE. После нескольких тренировок экспортируй отчёт и попроси ChatGPT оценить динамику. Он сможет предложить постепенную прогрессию и вернуть JSON-файл новой программы. Импортируй его через раздел «Экспорт / импорт». Приложение не повышает нагрузку автоматически.</p></div>
+</section>
+
+<section class="page" id="calendar">
+ <div class="grid">
+  <div class="card s8"><div class="row"><div><div class="sub">PLANNER</div><h2>Календарь</h2></div><div class="row"><button class="small" id="prevMonth">‹</button><b id="monthName"></b><button class="small" id="nextMonth">›</button></div></div>
+   <div class="calendar" id="calendarGrid"></div>
+  </div>
+  <div class="card s4"><h2 id="selectedDateTitle">План дня</h2><div id="selectedDayInfo" class="stack"></div></div>
+  <div class="card s12"><h2>Недельное расписание</h2><div class="formgrid" id="weekPlan"></div><div class="actions"><button class="primary" id="saveWeekPlan">Сохранить расписание</button></div></div>
+ </div>
+</section>
+
+<section class="page" id="stats">
+ <div class="row"><div><div class="sub">PERFORMANCE ANALYTICS</div><h2>Статистика</h2></div><select id="rangeSelect" style="max-width:150px"><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="all">Всё время</option></select></div>
+ <div class="kpis" id="statsCards"></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card s6"><h3>Игры + YouTube · минут/день</h3><canvas class="chart" id="gameChart"></canvas></div>
+  <div class="card s6"><h3>Сон · часов/ночь</h3><canvas class="chart" id="sleepChart"></canvas></div>
+  <div class="card s6"><h3>Физика · минут/день</h3><canvas class="chart" id="physicsChart"></canvas></div>
+  <div class="card s6"><h3>Тренировки · за неделю</h3><canvas class="chart" id="workoutChart"></canvas></div>
+ </div>
+ <p class="muted tiny" style="margin-top:10px">Графики используют только сохранённые записи. Не интерпретируй отдельный день как тенденцию.</p>
+</section>
+
+<section class="page" id="awards">
+ <div class="sub">ACHIEVEMENT HALL</div><h2>Достижения</h2><div class="kpis" id="awardSummary"></div><div class="stack" id="awardList" style="margin-top:12px"></div>
+</section>
+
+<section class="page" id="journal">
+ <div class="row"><div><div class="sub">DAILY LOG</div><h2>Журнал отчётов</h2></div><span class="badge" id="logCount">0 записей</span></div>
+ <div class="card"><div class="formgrid">
+  <label>Дата<input id="logDate" type="date"></label>
+  <label>Игры + YouTube, минут<input id="logGames" type="number" min="0" max="1440"></label>
+  <label>Сон, часов<input id="logSleep" type="number" min="0" max="24" step=".5"></label>
+  <label>Физика, минут<input id="logPhysics" type="number" min="0" max="600"></label>
+  <label>Шаги (необязательно)<input id="logSteps" type="number" min="0"></label>
+  <label>Настроение<select id="logMood"><option>Нормально</option><option>Хорошо</option><option>Устал</option><option>Плохо</option></select></label>
+ </div><label style="margin-top:10px">Заметка<textarea id="logNote" placeholder="Что повлияло на день?"></textarea></label><div class="actions"><button class="primary" id="saveLog">Сохранить запись</button><button id="loadLog">Загрузить выбранную дату</button></div></div>
+ <div class="card" style="margin-top:12px"><h3>История</h3><div id="logTable" class="stack"></div></div>
+</section>
+
+<section class="page" id="transfer">
+ <div class="sub">BACKUP · AI REVIEW · PROGRAM IMPORT</div><h2>Экспорт и импорт</h2>
+ <div class="grid">
+  <div class="card s6"><h3>Экспорт для ChatGPT</h3><p class="muted tiny">Скачивает JSON с журналом, тренировками, миссиями, настройками и текущей программой. Прикрепи его в любой новый чат ChatGPT.</p><button class="primary" id="exportBtn">↓ Скачать отчёт JUNE (.json)</button></div>
+  <div class="card s6"><h3>Импорт резервной копии</h3><p class="muted tiny">Восстановит всю историю из ранее сохранённого файла. Текущие данные будут заменены.</p><input type="file" id="backupFile" accept=".json,application/json"><button id="importBackup" style="margin-top:8px">Импортировать резервную копию</button></div>
+  <div class="card s6"><h3>Импорт новой программы</h3><p class="muted tiny">ChatGPT может вернуть файл программы с упражнениями, подходами и повторениями. История при этом не удаляется.</p><input type="file" id="programFile" accept=".json,application/json"><button id="importProgram" style="margin-top:8px">Загрузить программу</button><div class="muted tiny" id="programImportStatus" style="margin-top:7px"></div></div>
+  <div class="card s6"><h3>Перенос между устройствами</h3><p class="muted tiny">Скачай резервную копию на компьютере, передай её на телефон и импортируй. Автоматической синхронизации без сервера нет.</p><button id="backupBtn">↓ Полная резервная копия</button></div>
+  <div class="card s12"><h3>Готовый запрос для анализа</h3><p class="muted tiny">Скопируй этот запрос вместе с JSON-файлом в ChatGPT.</p><textarea id="aiPrompt" readonly>Проанализируй мой JUNE-отчёт. Оцени динамику игрового времени, сна, физики и тренировок за весь доступный период и последние 7/30 дней. Не делай выводов по одному дню. Для тренировок оцени фактические подходы, повторения, RPE, самочувствие и наличие боли. Если упражнения стали устойчиво лёгкими при хорошей технике и восстановлении, предложи постепенную прогрессию. Не назначай коррекционные упражнения для осанки без учёта осмотра специалиста. Верни обновлённую программу в JSON, совместимом со схемой JUNE v1.0, сохранив идентификаторы упражнений, где возможно. Не меняй мои исторические записи.</textarea><button id="copyPrompt" style="margin-top:8px">Скопировать запрос</button></div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="sub">PERSONAL CONFIGURATION</div><h2>Настройки</h2>
+ <div class="grid">
+  <div class="card s6"><h3>Профиль</h3><label>Имя в приложении<input id="profileName" maxlength="24"></label><label style="margin-top:10px">Дата начала проекта<input id="startDate" type="date"></label><label style="margin-top:10px">Целевая дата<input id="targetDate" type="date"></label><button class="primary" id="saveSettings" style="margin-top:10px">Сохранить настройки</button></div>
+  <div class="card s6"><h3>Правила JUNE</h3><div class="notice">• Не терять XP за пропуски.<br>• Не поощрять недосып, голодание или чрезмерные тренировки.<br>• Нагрузка повышается только после анализа нескольких тренировок.<br>• Данные хранятся локально в браузере.<br>• Экспортируй резервную копию регулярно.</div></div>
+  <div class="card s12"><h3>Сброс данных</h3><p class="muted tiny">Удалит все локальные записи и настройки. Перед этим скачай резервную копию.</p><button id="resetData">Сбросить приложение</button></div>
+ </div>
+</section>
+<div class="footer">JUNE v1.0 · Личное приложение · Без API · Данные остаются на устройстве</div>
+</main>
+
+<script>
+const KEY='june_v10_local';
+const defaultProgram={
+ schema:'june_program',schemaVersion:1,version:1,title:'Базовая программа',weeks:2,
+ workouts:{
+  A:[
+   {id:'bridge',name:'Ягодичный мостик',sets:2,reps:'10–12',rest:60,tempo:'Плавно',image:'assets/bridge.jpg',muscles:'Ягодичные мышцы',desc:'Лёжа на спине, стопы на полу. Поднимай таз до комфортного положения, не прогибая поясницу.'},
+   {id:'row',name:'Тяга гантели с опорой',sets:2,reps:'8–10 на сторону',rest:60,tempo:'Контролируемо',image:'assets/row.jpg',muscles:'Мышцы спины, бицепс',desc:'Одной рукой опирайся на устойчивую поверхность. Тяни лёгкую гантель к тазу, не разворачивая корпус.'},
+   {id:'plank',name:'Планка с колен (если комфортно)',sets:2,reps:'10–20 секунд',rest:60,tempo:'Спокойное дыхание',image:'assets/plank.jpg',muscles:'Мышцы корпуса',desc:'Сохраняй ровное положение корпуса. Начинай с короткого удержания; прекращай при дискомфорте в спине или плечах.'}
+  ],
+  B:[
+   {id:'pushup',name:'Отжимания от высокой опоры',sets:2,reps:'6–10',rest:60,tempo:'Плавно',image:'assets/pushup.jpg',muscles:'Грудные мышцы, плечи, трицепс',desc:'Выбери устойчивую высокую опору. Держи корпус в одной линии, локти не разводи широко.'},
+   {id:'row',name:'Тяга гантели с опорой',sets:2,reps:'8–10 на сторону',rest:60,tempo:'Контролируемо',image:'assets/row.jpg',muscles:'Мышцы спины, бицепс',desc:'Опирайся свободной рукой на устойчивую поверхность. Не дёргай гантель и не скручивай корпус.'},
+   {id:'raise',name:'Разведение лёгких гантелей в стороны',sets:2,reps:'8–10',rest:60,tempo:'Без рывков',image:'assets/raise.jpg',muscles:'Мышцы плеч',desc:'Используй очень лёгкий вес и комфортную амплитуду. Если появляется дискомфорт в шее или плечах — пропусти упражнение.'}
+  ]
+ }
+};
+const defaultState=()=>({profile:{name:'Артём',start:'2026-12-02',target:'2027-06-01'},logs:{},workouts:[],missions:{},program:structuredClone(defaultProgram),schedule:{
+ Mon:[['07:00','Подъём'],['14:30','Обед и отдых'],['15:00','Домашние задания'],['16:30','Прогулка / тренировка'],['18:00','Физика по плану'],['21:00','Отчёт и подготовка ко сну'],['22:00','Сон']],
+ Tue:[['07:00','Подъём'],['14:30','Обед и отдых'],['15:00','Домашние задания'],['16:30','Прогулка'],['18:00','Свободное время'],['21:00','Отчёт'],['22:00','Сон']],
+ Wed:[['07:00','Подъём'],['14:30','Обед и отдых'],['15:00','Домашние задания'],['16:30','Тренировка Б'],['18:00','Физика по плану'],['21:00','Отчёт'],['22:00','Сон']],
+ Thu:[['07:00','Подъём'],['14:30','Обед и отдых'],['15:00','Домашние задания'],['16:30','Прогулка'],['18:00','Свободное время'],['21:00','Отчёт'],['22:00','Сон']],
+ Fri:[['07:00','Подъём'],['14:30','Обед и отдых'],['15:00','Домашние задания'],['16:30','Прогулка'],['18:00','Физика по плану'],['21:00','Отчёт'],['22:00','Сон']],
+ Sat:[['08:00','Подъём'],['10:00','Тренировка А'],['12:00','Свободное время'],['16:00','Физика по плану'],['21:00','Отчёт'],['22:30','Сон']],
+ Sun:[['08:00','Подъём'],['11:00','Прогулка'],['15:00','Подготовка к неделе'],['21:00','Недельный обзор'],['22:00','Сон']]
+}});
+let state=loadState(),selectedDate=isoToday(),calDate=new Date(),setMarks={};
+function loadState(){try{let x=JSON.parse(localStorage.getItem(KEY));return x?mergeDefaults(x):defaultState()}catch(e){return defaultState()}}
+function mergeDefaults(x){let d=defaultState();return {...d,...x,profile:{...d.profile,...x.profile},schedule:{...d.schedule,...x.schedule},program:x.program||d.program,logs:x.logs||{},missions:x.missions||{},workouts:x.workouts||[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));$('saveState').textContent='● Данные сохранены';renderProfile()}
+function $(id){return document.getElementById(id)}
+function isoToday(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){return new Date(s+'T12:00:00')}
+function dateLabel(s){return parseDate(s).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function dayKey(s){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][parseDate(s).getDay()]}
+function xp(){let m=Object.values(state.missions).reduce((a,b)=>a+b.reduce((s,x)=>s+x.xp,0),0);let w=state.workouts.length*40;let l=Object.keys(state.logs).length*10;return m+w+l}
+function rank(l){return l<5?'Новичок':l<10?'Ученик':l<15?'Дисциплинированный':l<20?'Продвинутый':'Мастер'}
+function renderProfile(){let total=xp(),level=Math.floor(total/500)+1,rem=total%500;$('level').textContent=level;$('rank').textContent=rank(level);$('xpText').textContent=rem+' / 500 XP';$('xpTotal').textContent=total+' XP всего';$('xpNext').textContent=(500-rem)+' XP до уровня';$('xpBar').style.width=(rem/500*100)+'%'}
+const tasks=[{id:'school',name:'Домашние задания',desc:'Выполнить школьные задачи',xp:30},{id:'movement',name:'Движение',desc:'Тренировка или прогулка',xp:20},{id:'physics',name:'Физика',desc:'Если стоит в расписании',xp:30},{id:'breaks',name:'Перерывы от экрана',desc:'Менять положение тела регулярно',xp:10},{id:'report',name:'Вечерний отчёт',desc:'Заполнить журнал дня',xp:10}];
+function renderToday(){let d=isoToday();$('todayLabel').textContent=dateLabel(d).toUpperCase();let checks=state.missions[d]||[];$('missionList').innerHTML=tasks.map(t=>`<label class="task ${checks.some(x=>x.id===t.id)?'done':''}"><input type="checkbox" data-task="${t.id}" ${checks.some(x=>x.id===t.id)?'checked':''}><span><span class="task-name">${t.name}</span><br><span class="task-desc">${t.desc}</span></span><span class="xp">+${t.xp} XP</span></label>`).join('');let earned=checks.reduce((s,x)=>s+x.xp,0);$('todayCount').textContent=checks.length+' / '+tasks.length;$('missionBar').style.width=(checks.length/tasks.length*100)+'%';$('todayXP').textContent='+'+earned+' XP';document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{let arr=state.missions[d]||[];if(el.checked){let t=tasks.find(x=>x.id===el.dataset.task);if(!arr.some(x=>x.id===t.id))arr.push({id:t.id,xp:t.xp})}else arr=arr.filter(x=>x.id!==el.dataset.task);state.missions[d]=arr;persist();renderToday();renderAwards()});
+let wk=dayKey(d),isWorkout=['Mon','Wed','Sat'].includes(wk),type=wk==='Wed'?'B':'A';$('todayWorkoutBadge').textContent=isWorkout?'ТРЕНИРОВКА '+type:'ДЕНЬ ДВИЖЕНИЯ';$('todayWorkout').innerHTML=isWorkout?`<div class="sub">ПРОГРАММА ${type}</div><h3>${type==='A'?'База · корпус и спина':'База · верх тела'}</h3><p class="muted tiny">${(state.program.workouts[type]||[]).length} упражнения · около 20–30 минут</p>`:'<h3>Восстановление и прогулка</h3><p class="muted tiny">Лёгкая активность по самочувствию. Отдых тоже часть программы.</p>';
+let sch=state.schedule[wk]||[];$('todaySchedule').innerHTML=sch.map(x=>`<div class="row tiny"><span class="muted">${x[0]}</span><span>${x[1]}</span></div>`).join('');renderMiniStats();renderGoalPreview();renderRecentAwards()}
+function renderMiniStats(){let rows=recentLogs(7),avgGame=average(rows.map(x=>x.gameMinutes)),avgSleep=average(rows.map(x=>x.sleepHours)),phys=rows.reduce((s,x)=>s+(x.physicsMinutes||0),0),train=state.workouts.filter(x=>x.date>=daysAgo(7)).length;$('miniStats').innerHTML=[['Игры',avgGame===null?'—':Math.round(avgGame)+' мин'],['Сон',avgSleep===null?'—':avgSleep.toFixed(1)+' ч'],['Физика',phys+' мин'],['Тренировки',train]].map(x=>`<div class="statcard"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}
+function renderGoalPreview(){let recent=Object.entries(state.logs).filter(([d])=>d>=daysAgo(7));let underLimit=recent.filter(([d,x])=>x.gameMinutes!==null&&x.gameMinutes!==undefined&&x.gameMinutes<=120).length;let trains=state.workouts.filter(x=>x.date>=daysAgo(7)).length;let reports=recent.length;let g=[['Дни с экранным временем ≤ 2 ч',Math.min(7,underLimit),7],['Тренировки за неделю',Math.min(3,trains),3],['Ежедневные отчёты',Math.min(7,reports),7]];$('goalPreview').innerHTML=g.map(x=>`<div><div class="row tiny"><span>${x[0]}</span><b>${x[1]} / ${x[2]}</b></div><div class="bar" style="margin-top:5px"><i style="width:${x[1]/x[2]*100}%"></i></div></div>`).join('')}
+function renderRecentAwards(){let a=awardData().filter(x=>x.done).slice(-3).reverse();$('recentAwards').innerHTML=a.length?a.map(x=>`<div class="row tiny"><span>🏅 ${x.name}</span><span class="success">Открыто</span></div>`).join(''):'<p class="muted tiny">Первые достижения появятся по мере заполнения журнала.</p>'}
+function renderTraining(){let type=$('workoutSelect').value,list=state.program.workouts[type]||[];setMarks={};$('programMeta').textContent='Версия программы '+state.program.version+' · '+(state.program.title||'Персональная программа');$('exerciseList').innerHTML=list.map((e,i)=>`<article class="exercise"><img src="${e.image||'assets/row.jpg'}" alt="${e.name}" loading="lazy"><div><div class="row"><h3>${e.name}</h3><button class="small ghost" data-info="${i}">Техника</button></div><div class="desc">${e.desc||''}</div><div class="meta">${e.muscles||'Общая физическая подготовка'} · ${e.sets} × ${e.reps} · отдых ${e.rest||60} сек.</div><div class="sets">${Array.from({length:Math.min(5,Math.max(1,Number(e.sets)||1))},(_,j)=>`<label class="set"><input type="checkbox" data-set="${i}-${j}"> Подход ${j+1}</label>`).join('')}</div><div class="formgrid" style="margin-top:8px"><label>Фактические повторения<input id="actual-${i}" placeholder="Напр. 10, 10"></label><label>RPE упражнения<select id="erpe-${i}"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join('')}</select></label></div></div></article>`).join('')||'<div class="notice">В этой программе пока нет упражнений.</div>';document.querySelectorAll('[data-set]').forEach(el=>el.onchange=()=>{setMarks[el.dataset.set]=el.checked});document.querySelectorAll('[data-info]').forEach(el=>el.onclick=()=>alert(list[Number(el.dataset.info)].desc))}
+$('workoutSelect').onchange=renderTraining;
+$('saveWorkout').onclick=()=>{let type=$('workoutSelect').value,list=state.program.workouts[type]||[],items=list.map((e,i)=>({id:e.id,name:e.name,plannedSets:e.sets,plannedReps:e.reps,completedSets:Array.from({length:e.sets},(_,j)=>!!setMarks[i+'-'+j]).filter(Boolean).length,actualReps:$('actual-'+i)?.value||'',rpe:$('erpe-'+i)?.value||null}));let w={date:isoToday(),type,programVersion:state.program.version,items,rpe:$('sessionRpe').value||null,feel:$('sessionFeel').value,pain:$('sessionPain').value,duration:Number($('sessionDuration').value)||null,note:$('sessionNote').value};state.workouts.push(w);persist();$('trainingStatus').textContent='Тренировка сохранена в журнал. Всего тренировок: '+state.workouts.length;renderToday();renderStats();renderAwards();};
+$('clearSets').onclick=()=>{setMarks={};renderTraining()};
+function recentLogs(n){return Object.entries(state.logs).sort((a,b)=>a[0].localeCompare(b[0])).slice(-n).map(x=>x[1])}
+function daysAgo(n){let d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+function average(a){let x=a.filter(v=>v!==null&&v!==undefined&&v!=='');return x.length?x.reduce((s,v)=>s+Number(v),0)/x.length:null}
+function renderStats(){let range=$('rangeSelect').value,all=Object.entries(state.logs).sort((a,b)=>a[0].localeCompare(b[0]));let rows=range==='all'?all:all.slice(-Number(range));let vals=rows.map(x=>x[1]);let avgG=average(vals.map(x=>x.gameMinutes)),avgS=average(vals.map(x=>x.sleepHours)),ph=vals.reduce((s,x)=>s+(x.physicsMinutes||0),0),tr=state.workouts.filter(x=>range==='all'||x.date>=daysAgo(Number(range))).length;$('statsCards').innerHTML=[['Среднее экранное время',avgG===null?'—':Math.round(avgG)+' мин','в день'],['Средний сон',avgS===null?'—':avgS.toFixed(1)+' ч','за ночь'],['Физика',ph+' мин','за период'],['Тренировки',tr,'за период']].map(x=>`<div class="statcard"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');drawChart('gameChart',rows.map(x=>x[1].gameMinutes),'#8f78e8');drawChart('sleepChart',rows.map(x=>x[1].sleepHours),'#73d3a2');drawChart('physicsChart',rows.map(x=>x[1].physicsMinutes),'#77bff0');let by={};state.workouts.forEach(w=>{by[w.date]=(by[w.date]||0)+1});drawChart('workoutChart',rows.map(x=>by[x[0]]||0),'#e5c16e')}
+function drawChart(id,vals,color){let c=$(id);if(!c)return;let w=c.clientWidth||500,h=190,dpr=devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;let x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);x.strokeStyle='#29394d';for(let i=1;i<4;i++){let y=i*h/4;x.beginPath();x.moveTo(30,y);x.lineTo(w-10,y);x.stroke()}let good=vals.map((v,i)=>({v,i})).filter(p=>p.v!==null&&p.v!==undefined&&p.v!=='');if(good.length<2){x.fillStyle='#91a2b8';x.font='12px system-ui';x.fillText('Добавь несколько записей — появится график',15,95);return}let max=Math.max(1,...good.map(p=>Number(p.v)));x.strokeStyle=color;x.lineWidth=2.5;x.beginPath();good.forEach((p,j)=>{let px=30+(w-45)*p.i/Math.max(1,vals.length-1),py=h-18-(h-38)*Number(p.v)/max;j?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();good.forEach(p=>{let px=30+(w-45)*p.i/Math.max(1,vals.length-1),py=h-18-(h-38)*Number(p.v)/max;x.fillStyle=color;x.beginPath();x.arc(px,py,3.5,0,Math.PI*2);x.fill()})}
+function awardData(){let logs=Object.keys(state.logs).length,w=state.workouts.length,phys=Object.values(state.logs).reduce((s,x)=>s+(x.physicsMinutes||0),0);return [{name:'Первый отчёт',desc:'Сохранить первую запись журнала',done:logs>=1,ico:'📘'},{name:'Первый шаг',desc:'Выполнить первую тренировку',done:w>=1,ico:'🏋️'},{name:'Стабильность',desc:'Собрать 7 ежедневных отчётов',done:logs>=7,ico:'📅'},{name:'Ученик',desc:'Набрать 20 занятий физикой',done:phys>=1200,ico:'📚'},{name:'Десять тренировок',desc:'Записать 10 тренировок',done:w>=10,ico:'🥇'},{name:'Журналиста',desc:'Сохранить 30 ежедневных отчётов',done:logs>=30,ico:'🗂️'}]}
+function renderAwards(){let a=awardData();$('awardSummary').innerHTML=[['Открыто',a.filter(x=>x.done).length],['Всего',a.length],['Тренировок',state.workouts.length],['Записей',Object.keys(state.logs).length]].map(x=>`<div class="statcard"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('awardList').innerHTML=a.map(x=>`<div class="achievement ${x.done?'':'locked'}"><div class="ico">${x.ico}</div><div><b>${x.name}</b><div class="muted tiny">${x.desc}</div></div><span class="state ${x.done?'success':'muted'}">${x.done?'ОТКРЫТО':'ЗАКРЫТО'}</span></div>`).join('')}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),offset=(first+6)%7,days=new Date(y,m+1,0).getDate();$('monthName').textContent=calDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let h=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="calhead">${x}</div>`).join('');let cells='';for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){let s=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),log=state.logs[s],hasW=state.workouts.some(x=>x.date===s);cells+=`<button class="calday ${s===isoToday()?'today':''} ${s===selectedDate?'selected':''}" data-date="${s}">${d}${log||hasW?'<span class="dot">●</span>':''}</button>`}$('calendarGrid').innerHTML=h+cells;document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selectedDate=b.dataset.date;renderCalendar()});$('selectedDateTitle').textContent=dateLabel(selectedDate);let l=state.logs[selectedDate],ws=state.workouts.filter(x=>x.date===selectedDate);$('selectedDayInfo').innerHTML=`<div class="notice">${l?'Отчёт сохранён':'Отчёта пока нет'}${ws.length?' · Тренировок: '+ws.length:''}</div>${l?`<div class="tiny">Игры: ${l.gameMinutes??'—'} мин<br>Сон: ${l.sleepHours??'—'} ч<br>Физика: ${l.physicsMinutes??'—'} мин<br>Настроение: ${l.mood||'—'}</div>`:'<span class="muted tiny">Добавь запись через раздел «Журнал».</span>'}`}
+function renderWeekPlan(){let days=[['Mon','Понедельник'],['Tue','Вторник'],['Wed','Среда'],['Thu','Четверг'],['Fri','Пятница'],['Sat','Суббота'],['Sun','Воскресенье']];$('weekPlan').innerHTML=days.map(([k,n])=>`<label>${n}<textarea data-schedule="${k}" rows="5">${(state.schedule[k]||[]).map(x=>x.join(' — ')).join('\n')}</textarea></label>`).join('')}
+$('saveWeekPlan').onclick=()=>{document.querySelectorAll('[data-schedule]').forEach(el=>{state.schedule[el.dataset.schedule]=el.value.split('\n').map(s=>s.split('—').map(x=>x.trim())).filter(x=>x.length>=2&&x[0]&&x[1])});persist();renderToday();alert('Расписание сохранено')};
+function renderJournal(){ $('logCount').textContent=Object.keys(state.logs).length+' записей';let entries=Object.entries(state.logs).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30);$('logTable').innerHTML=entries.length?entries.map(([d,x])=>`<div class="row task"><div><b>${dateLabel(d)}</b><div class="muted tiny">Игры ${x.gameMinutes??'—'} мин · Сон ${x.sleepHours??'—'} ч · Физика ${x.physicsMinutes??'—'} мин</div></div><button class="small" data-editlog="${d}">Открыть</button></div>`).join(''):'<p class="muted tiny">Пока нет записей.</p>';document.querySelectorAll('[data-editlog]').forEach(b=>b.onclick=()=>{ $('logDate').value=b.dataset.editlog;loadLog()})}
+function loadLog(){let d=$('logDate').value||isoToday(),x=state.logs[d]||{};$('logGames').value=x.gameMinutes??'';$('logSleep').value=x.sleepHours??'';$('logPhysics').value=x.physicsMinutes??'';$('logSteps').value=x.steps??'';$('logMood').value=x.mood||'Нормально';$('logNote').value=x.note||''}
+function saveLog(){let d=$('logDate').value||isoToday();state.logs[d]={gameMinutes:num('logGames'),sleepHours:num('logSleep'),physicsMinutes:num('logPhysics'),steps:num('logSteps'),mood:$('logMood').value,note:$('logNote').value,updatedAt:new Date().toISOString()};persist();renderAll();alert('Запись сохранена')}
+function num(id){let v=$(id).value;return v===''?null:Number(v)}
+function exportJSON(){let data={app:'JUNE',schemaVersion:1,exportedAt:new Date().toISOString(),profile:state.profile,logs:state.logs,workouts:state.workouts,missions:state.missions,schedule:state.schedule,program:state.program,summary:{xp:xp(),loggedDays:Object.keys(state.logs).length,trainingSessions:state.workouts.length}};download('JUNE_report_'+isoToday()+'.json',JSON.stringify(data,null,2))}
+function download(name,text){let blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportBtn').onclick=exportJSON;$('backupBtn').onclick=exportJSON;
+async function readFile(id){let f=$(id).files[0];if(!f)throw Error('Выбери JSON-файл');return JSON.parse(await f.text())}
+$('importBackup').onclick=async()=>{try{let x=await readFile('backupFile');if(x.app!=='JUNE'||x.schemaVersion!==1)throw Error('Это не резервная копия JUNE v1.0');if(!confirm('Заменить текущие данные данными из резервной копии?'))return;state=mergeDefaults(x);persist();renderAll();alert('Резервная копия восстановлена')}catch(e){alert('Ошибка: '+e.message)}};
+$('importProgram').onclick=async()=>{try{let x=await readFile('programFile');if(x.schema!=='june_program'||x.schemaVersion!==1||!x.workouts)throw Error('Файл программы не соответствует схеме JUNE');for(let k of ['A','B'])if(!Array.isArray(x.workouts[k]))throw Error('В программе должны быть блоки A и B');if(!confirm('Загрузить программу «'+(x.title||'Новая программа')+'» версии '+x.version+'? История останется без изменений.'))return;state.program=x;persist();renderTraining();$('programImportStatus').textContent='Программа обновлена. История тренировок сохранена.';alert('Новая программа загружена')}catch(e){$('programImportStatus').textContent='Ошибка: '+e.message}};
+$('copyPrompt').onclick=()=>{ $('aiPrompt').select();document.execCommand('copy');alert('Запрос скопирован')};
+$('saveLog').onclick=saveLog;$('loadLog').onclick=loadLog;$('logDate').value=isoToday();
+$('rangeSelect').onchange=renderStats;
+$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+$('saveSettings').onclick=()=>{state.profile.name=$('profileName').value||'Артём';state.profile.start=$('startDate').value;state.profile.target=$('targetDate').value;persist();alert('Настройки сохранены')};
+$('profileName').value=state.profile.name;$('startDate').value=state.profile.start;$('targetDate').value=state.profile.target;
+$('resetData').onclick=()=>{if(confirm('Точно удалить все данные JUNE на этом устройстве? Сначала экспортируй резервную копию.')){localStorage.removeItem(KEY);state=defaultState();persist();renderAll();alert('Данные сброшены')}};
+$('nav').onclick=e=>{let b=e.target.closest('[data-page]');if(!b)return;showPage(b.dataset.page)};
+function showPage(id){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));if(id==='stats')renderStats();if(id==='calendar')renderCalendar();if(id==='journal')renderJournal();if(id==='awards')renderAwards()}
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function renderAll(){renderProfile();renderToday();renderTraining();renderStats();renderAwards();renderCalendar();renderJournal();renderWeekPlan()}
+window.addEventListener('resize',()=>{if($('stats').classList.contains('active'))renderStats()});
+renderAll();
+</script>
+</body></html>
