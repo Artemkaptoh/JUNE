@@ -1,10 +1,10 @@
 {
-  "name": "JUNE Personal RPG",
+  "name": "JUNE — личный трекер активности",
   "short_name": "JUNE",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b1019",
-  "theme_color": "#101522",
+  "background_color": "#101016",
+  "theme_color": "#101016",
   "description": "Личная система развития, тренировок и аналитики",
   "icons": [
     {
